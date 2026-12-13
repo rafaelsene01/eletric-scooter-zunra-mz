@@ -113,19 +113,10 @@ object Protocol {
 
     fun action(a: Action): ByteArray = frame(CMD_ACTION, byteArrayOf(a.code.toByte()))
 
-    /**
-     * Par TOKEN+EXTRA usado no pareamento (10 00) e depois no login (10 01).
-     * NÃO fica no código: vem do local.properties (moto.token / moto.pairExtra), que não
-     * vai para o git. Quem tiver o token consegue comandar a moto (inclusive destravar).
-     * O significado dos 4 bytes EXTRA é desconhecido: use um par que a sua moto já aceitou
-     * (capturado do app oficial — ver README).
+    /*
+     * Não há token fixo: cada instalação gera o próprio par token/extra (Prefs.installPair)
+     * e o registra na moto no pareamento (10 00). O app oficial faz o mesmo.
      */
-    val PAIR_TOKEN: String get() = BuildConfig.MOTO_TOKEN.trim().lowercase()
-    val PAIR_EXTRA: String get() = BuildConfig.MOTO_PAIR_EXTRA.trim().lowercase()
-
-    /** Token e EXTRA configurados (4 bytes hex cada)? */
-    fun pairConfigured(): Boolean =
-        parseHex(PAIR_TOKEN)?.size == 4 && parseHex(PAIR_EXTRA)?.size == 4
 
     /** a7 00 00 0e 10 00 <TOKEN 4> <EXTRA 4> 03 'F' 'R' 'd' — só funciona em modo pair. */
     fun pair(token: ByteArray, extra: ByteArray): ByteArray {

@@ -94,14 +94,11 @@ class Prefs(ctx: Context) {
         set(v) = sp.edit().putBoolean(K_MONITOR, v).apply()
 
     companion object {
-        /**
-         * Endereço BLE do MODO NORMAL da moto (o de modo pair é outro). Vem do
-         * local.properties (moto.address), fora do git.
-         */
-        val DEFAULT_ADDRESS: String = BuildConfig.MOTO_ADDRESS.trim().uppercase()
+        /** Sem moto conhecida: o endereço é descoberto e salvo no primeiro pareamento. */
+        const val DEFAULT_ADDRESS = ""
 
-        /** Token de login padrão: o mesmo do pareamento (local.properties, fora do git). */
-        val DEFAULT_TOKEN: String = BuildConfig.MOTO_TOKEN.trim().lowercase()
+        /** Sem token: ele é gerado por instalação e salvo no pareamento. */
+        const val DEFAULT_TOKEN = ""
 
         private const val K_ADDRESS = "address"
         private const val K_TOKEN = "token"

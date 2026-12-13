@@ -276,7 +276,6 @@ class MotoBle(private val ctx: Context, private val listener: Listener) {
 
         if (mode == Mode.PAIRING) {
             // Igual ao app oficial: sem login, manda o 10 00 direto.
-            pairAttempt = 0
             if (!sendPairAttempt()) {
                 listener.onError("MotoBle.parear", "Sem par token/extra válido para parear")
                 exitPairMode()
@@ -423,7 +422,6 @@ class MotoBle(private val ctx: Context, private val listener: Listener) {
 
     // ---- par token/extra e moto descoberta
 
-    private var pairAttempt = 0
     private var pairUsedToken = ""
     /** Endereço normal da moto achada em modo pair (quando ainda não conhecíamos a moto). */
     private var discoveredAddress: String? = null
@@ -431,24 +429,14 @@ class MotoBle(private val ctx: Context, private val listener: Listener) {
     private fun addressKnown(): Boolean =
         BluetoothAdapter.checkBluetoothAddress(prefs.address.trim().uppercase())
 
-    /** 1º o par desta instalação (aleatório); 2º, se houver, o do local.properties (plano B). */
-    private fun pairCandidates(): List<Pair<String, String>> {
-        val list = mutableListOf(prefs.installPair())
-        if (Protocol.pairConfigured()) {
-            val cfg = Protocol.PAIR_TOKEN to Protocol.PAIR_EXTRA
-            if (cfg != list[0]) list += cfg
-        }
-        return list
-    }
-
+    /** Par desta instalação (aleatório, gerado uma vez e salvo no celular). */
     private fun sendPairAttempt(): Boolean {
-        val c = pairCandidates().getOrNull(pairAttempt) ?: return false
+        val c = prefs.installPair()
         val token = Protocol.parseHex(c.first)
         val extra = Protocol.parseHex(c.second)
         if (token == null || token.size != 4 || extra == null || extra.size != 4) return false
         pairUsedToken = c.first
-        val qual = if (pairAttempt == 0) "par desta instalação" else "par do local.properties"
-        send(Protocol.pair(token, extra), "parear ($qual)")
+        send(Protocol.pair(token, extra), "parear (par desta instalação)")
         h.removeCallbacks(pairConnectTimeout)
         h.postDelayed(pairConnectTimeout, 20_000)
         return true
@@ -574,11 +562,6 @@ class MotoBle(private val ctx: Context, private val listener: Listener) {
 
     /** A moto respondeu erro ao 10 00: não insiste (evita loop). */
     private fun pairRejected(raw: String) {
-        if (pairAttempt + 1 < pairCandidates().size) {
-            listener.onError("MotoBle.parear", "A moto recusou o par desta instalação ($raw); tentando o do local.properties")
-            pairAttempt++
-            if (sendPairAttempt()) return
-        }
         listener.onError("MotoBle.parear", "A moto RECUSOU o pareamento: $raw")
         listener.onSession(false, "A moto recusou o pareamento — veja o log")
         exitPairMode()
@@ -587,8 +570,7 @@ class MotoBle(private val ctx: Context, private val listener: Listener) {
     private fun finishPairing() {
         prefs.tokenHex = pairUsedToken
         discoveredAddress?.let { prefs.address = it.uppercase() }
-        val qual = if (pairAttempt == 0) "par desta instalação" else "par do local.properties"
-        listener.onLog("Pareado com o $qual! Token registrado na moto e salvo" +
+        listener.onLog("Pareado com o par desta instalação! Token registrado na moto e salvo" +
             (discoveredAddress?.let { " · moto $it" } ?: ""))
         discoveredAddress = null
         listener.onPaired(pairUsedToken)

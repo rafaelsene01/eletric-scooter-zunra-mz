@@ -111,8 +111,8 @@ e o Funride v2 reimplementa esses comandos com uma interface nova e recursos ext
 
 ## Download
 
-Para instalar, [compile](#compilar) o projeto. Um APK compilado **sem** `local.properties`
-não carrega dados de nenhuma moto (cada instalação gera o próprio token) e pode ser distribuído.
+Para instalar, [compile](#compilar) o projeto. O APK não carrega dados de nenhuma moto
+(cada instalação gera o próprio token), então pode ser distribuído.
 
 <!--
   Quando houver um APK seguro para publicar (sem token fixo), coloque o link aqui:
@@ -126,10 +126,9 @@ não carrega dados de nenhuma moto (cada instalação gera o próprio token) e p
 Requisitos: Android Studio recente, JDK 17+, celular com Android 8.0+ (recursos de proximidade exigem Android 13+).
 
 1. Clone o repositório e abra a pasta no Android Studio.
-2. (Opcional) `local.properties` — ver [Configurar a sua moto](#configurar-a-sua-moto).
-3. **Run 'app'** com o celular no USB, ou **Build → Build APK(s)**.
+2. **Run 'app'** com o celular no USB, ou **Build → Build APK(s)**.
    O APK de debug sai em `app/build/outputs/apk/debug/app-debug.apk`.
-4. Testes de protocolo (JVM): `./gradlew test`.
+3. Testes de protocolo (JVM): `./gradlew test`.
 
 | Item | Versão |
 |---|---|
@@ -153,19 +152,6 @@ Nada a configurar: igual ao app oficial, o Funride v2 funciona com **qualquer mo
 
 A moto aceita um dono por vez: parear pelo v2 desconecta o app oficial, e vice-versa
 (depois, basta repetir o passo 2 no app que você quiser usar).
-
-### Opcional: `local.properties` (desenvolvimento)
-
-Para fixar a sua moto no build, preencha na raiz do projeto (arquivo fora do git):
-
-```properties
-moto.address=AA:BB:CC:DD:EE:FF   # endereço BLE da moto (modo normal)
-moto.token=xxxxxxxx              # par token/extra já aceito pela moto (4 bytes hex cada)
-moto.pairExtra=xxxxxxxx
-```
-
-Com isso o app já conecta sem parear e, se um dia a moto recusar o par aleatório, tenta
-este par como plano B. **Nunca** publique um APK compilado com esses valores.
 
 ---
 
@@ -215,9 +201,9 @@ bytes 3–4 = tensão ×10 (big-endian).
 ## Segurança
 
 - O **token** dá acesso total à moto (inclusive destravar). Cada instalação gera o seu, salvo
-  só no celular. Quem compila com `local.properties` embute um token fixo no APK: não publique esse APK.
-- O par aleatório é deduzido dos logs (o app oficial também gera um par novo a cada pareamento);
-  se a sua moto recusar, o app avisa no pareamento.
+  só no celular — nenhum token fica no código nem no APK.
+- O par aleatório vem do que os logs mostraram: o app oficial também gera um par novo a cada
+  pareamento. Se a sua moto recusar, o app avisa no pareamento (e o app oficial continua funcionando).
 - Bugreports e logs HCI contêm o token e o endereço: não publique.
 
 ---

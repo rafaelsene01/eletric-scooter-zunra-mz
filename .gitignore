@@ -13,12 +13,11 @@ captures/
 .DS_Store
 Thumbs.db
 
-# ---------------------------------------------------------------- dados da SUA moto
-# local.properties guarda o caminho do SDK E o token / endereço da moto
-# (moto.token, moto.pairExtra, moto.address). Quem tiver o token comanda a moto.
+# ---------------------------------------------------------------- configuração local
+# local.properties guarda o caminho do SDK desta máquina
 local.properties
 
-# APK/AAB carregam o token embutido: não publicar
+# Binários de build
 *.apk
 *.aab
 *.apks
