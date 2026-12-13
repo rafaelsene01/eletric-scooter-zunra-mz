@@ -17,8 +17,9 @@ Thumbs.db
 # local.properties guarda o caminho do SDK desta máquina
 local.properties
 
-# Binários de build
+# Binários de build (exceto o APK de debug publicado em apk/)
 *.apk
+!apk/Funride-v2-debug.apk
 *.aab
 *.apks
 

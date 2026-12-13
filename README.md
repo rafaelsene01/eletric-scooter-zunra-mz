@@ -111,13 +111,13 @@ e o Funride v2 reimplementa esses comandos com uma interface nova e recursos ext
 
 ## Download
 
-Para instalar, [compile](#compilar) o projeto. O APK não carrega dados de nenhuma moto
-(cada instalação gera o próprio token), então pode ser distribuído.
+### [⬇️ Baixar Funride v2 (APK de debug)](apk/Funride-v2-debug.apk)
 
-<!--
-  Quando houver um APK seguro para publicar (sem token fixo), coloque o link aqui:
-  [⬇️ Baixar Funride v2 (debug)](LINK_DO_APK)
--->
+1. Baixe o APK no celular e permita **instalar apps desconhecidos** para o navegador/gerenciador de arquivos.
+2. Abra o app, permita Bluetooth e notificações e, quando ele pedir, **desligue e ligue a moto**.
+
+O APK não carrega dados de nenhuma moto: cada instalação gera o próprio token no pareamento.
+É um build de **debug** (assinado com a chave de desenvolvimento), atualizado a cada compilação.
 
 ---
 
@@ -127,7 +127,8 @@ Requisitos: Android Studio recente, JDK 17+, celular com Android 8.0+ (recursos 
 
 1. Clone o repositório e abra a pasta no Android Studio.
 2. **Run 'app'** com o celular no USB, ou **Build → Build APK(s)**.
-   O APK de debug sai em `app/build/outputs/apk/debug/app-debug.apk`.
+   O APK de debug sai em `app/build/outputs/apk/debug/app-debug.apk` e é copiado
+   automaticamente para `apk/Funride-v2-debug.apk` (o arquivo do link de download).
 3. Testes de protocolo (JVM): `./gradlew test`.
 
 | Item | Versão |

@@ -22,6 +22,15 @@ android {
     }
 }
 
+// Copia o APK de debug para apk/Funride-v2-debug.apk (versionado; link no README).
+// Roda sozinho depois de cada assembleDebug (Run / Build APK do Android Studio).
+val copyDebugApk by tasks.registering(Copy::class) {
+    from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
+    into(rootProject.layout.projectDirectory.dir("apk"))
+    rename { "Funride-v2-debug.apk" }
+}
+tasks.matching { it.name == "assembleDebug" }.configureEach { finalizedBy(copyDebugApk) }
+
 dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
