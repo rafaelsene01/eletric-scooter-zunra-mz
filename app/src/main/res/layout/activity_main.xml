@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screenRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fr_bg">
+
+    <!-- ===================== TELA DA MOTO ===================== -->
+    <FrameLayout
+        android:id="@+id/screenMoto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- onda decorativa no rodapé da página -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/wave_page" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/motoContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/fr_page_padding"
+                android:paddingTop="8dp"
+                android:paddingEnd="@dimen/fr_page_padding"
+                android:paddingBottom="40dp">
+
+                <!-- ============ DeviceStatus (cabeçalho) ============ -->
+                <!-- laterais com a mesma largura para o status ficar realmente centralizado -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="68dp"
+                        android:layout_height="match_parent">
+
+                        <ImageButton
+                            android:id="@+id/btnTheme"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="start|center_vertical"
+                            android:background="?android:attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="Trocar tema (claro, escuro, automático)"
+                            android:padding="11dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_theme"
+                            app:tint="@color/fr_icon" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/ivStatus"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_lock"
+                            app:tint="@color/fr_primary" />
+
+                        <TextView
+                            android:id="@+id/tvState"
+                            style="@style/TextAppearance.Funride.Header"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="—" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="68dp"
+                        android:layout_height="match_parent"
+                        android:gravity="end|center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/ivSilentHeader"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginEnd="2dp"
+                            android:contentDescription="Moto em modo silencioso"
+                            android:src="@drawable/ic_mute"
+                            android:visibility="gone"
+                            app:tint="@color/fr_text_secondary" />
+
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp">
+
+                            <ImageButton
+                                android:id="@+id/btnPresence"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="?android:attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="Desbloqueio por presença"
+                                android:padding="10dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_presence" />
+
+                            <ProgressBar
+                                android:id="@+id/pbBond"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:layout_gravity="center"
+                                android:indeterminateTint="@color/fr_primary"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ============ BatteryCard ============ -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardBattery"
+                    style="@style/Widget.Funride.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <!-- onda decorativa (canto inferior direito) -->
+                        <ImageView
+                            android:layout_width="180dp"
+                            android:layout_height="120dp"
+                            android:layout_gravity="bottom|end"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/wave_card" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <!-- BatteryProgress circular -->
+                                <FrameLayout
+                                    android:layout_width="@dimen/fr_ring_size"
+                                    android:layout_height="@dimen/fr_ring_size">
+
+                                    <com.rafael.moto.BatteryRingView
+                                        android:id="@+id/ringBattery"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent" />
+
+                                    <ImageView
+                                        android:id="@+id/ivBatteryIcon"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
+                                        android:layout_gravity="center"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_battery_bolt"
+                                        app:tint="@color/fr_primary" />
+                                </FrameLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="18dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvPct"
+                                        style="@style/TextAppearance.Funride.Percent"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:includeFontPadding="false"
+                                        android:maxLines="1"
+                                        android:text="—%" />
+
+                                    <TextView
+                                        android:id="@+id/tvRange"
+                                        style="@style/TextAppearance.Funride.Range"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="6dp"
+                                        android:text="Autonomia —" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- BatteryProgress linear -->
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/pbCharge"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp"
+                                android:max="100"
+                                app:indicatorColor="@color/fr_primary"
+                                app:trackColor="@color/fr_track"
+                                app:trackCornerRadius="6dp"
+                                app:trackThickness="12dp" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ============ ControlActionGrid (3 colunas) ============ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include android:id="@+id/cellUnlock" layout="@layout/control_item"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_margin="5dp" />
+                    <include android:id="@+id/cellLock" layout="@layout/control_item"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_margin="5dp" />
+                    <include android:id="@+id/cellPower" layout="@layout/control_item"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_margin="5dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include android:id="@+id/cellSeat" layout="@layout/control_item"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_margin="5dp" />
+                    <include android:id="@+id/cellLocate" layout="@layout/control_item"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_margin="5dp" />
+                    <include android:id="@+id/cellSilent" layout="@layout/control_item"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_margin="5dp" />
+                </LinearLayout>
+
+                <!-- ============ AdvancedSettings (expansível) ============ -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAdvanced"
+                    style="@style/Widget.Funride.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/advHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:minHeight="56dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="18dp"
+                            android:paddingEnd="18dp">
+
+                            <ImageView
+                                android:id="@+id/ivChevron"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                android:rotation="-90"
+                                android:src="@drawable/ic_chevron_down"
+                                app:tint="@color/fr_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Avançado"
+                                android:textColor="@color/fr_primary"
+                                android:textSize="17sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/advanced"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/fr_divider" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingStart="18dp"
+                                android:paddingTop="16dp"
+                                android:paddingEnd="18dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginTop="1dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_info"
+                                    app:tint="@color/fr_primary" />
+
+                                <TextView
+                                    style="@style/TextAppearance.Funride.Caption"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:layout_weight="1"
+                                    android:lineSpacingMultiplier="1.15"
+                                    android:text="Tensões da bateria (V): mínimo = 0%, máximo = 100%, aviso = quando avisar para carregar" />
+                            </LinearLayout>
+
+                            <!-- VoltageInput x3 com divisórias verticais -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp">
+
+                                    <TextView
+                                        style="@style/TextAppearance.Funride.FieldLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:labelFor="@id/etMin"
+                                        android:text="Mínimo" />
+
+                                    <EditText
+                                        android:id="@+id/etMin"
+                                        style="@style/Widget.Funride.VoltageInput"
+                                        android:importantForAutofill="no"
+                                        android:hint="72.9" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="4dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:background="@color/fr_divider" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp">
+
+                                    <TextView
+                                        style="@style/TextAppearance.Funride.FieldLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:labelFor="@id/etWarn"
+                                        android:text="Aviso" />
+
+                                    <EditText
+                                        android:id="@+id/etWarn"
+                                        style="@style/Widget.Funride.VoltageInput"
+                                        android:importantForAutofill="no"
+                                        android:hint="74" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="4dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:background="@color/fr_divider" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp">
+
+                                    <TextView
+                                        style="@style/TextAppearance.Funride.FieldLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:labelFor="@id/etMax"
+                                        android:text="Máximo" />
+
+                                    <EditText
+                                        android:id="@+id/etMax"
+                                        style="@style/Widget.Funride.VoltageInput"
+                                        android:importantForAutofill="no"
+                                        android:hint="81" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Autonomia com bateria cheia (km): ajustável conforme a bateria envelhece -->
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginStart="18dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="18dp"
+                                android:background="@color/fr_divider" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:baselineAligned="false"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingStart="18dp"
+                                android:paddingEnd="18dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="sans-serif-medium"
+                                        android:labelFor="@id/etRange"
+                                        android:text="Autonomia com carga cheia"
+                                        android:textColor="@color/fr_text"
+                                        android:textSize="15sp" />
+
+                                    <TextView
+                                        style="@style/TextAppearance.Funride.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="Reduza se a moto passar a rodar menos" />
+                                </LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/etRange"
+                                    style="@style/Widget.Funride.VoltageInput"
+                                    android:layout_width="72dp"
+                                    android:layout_marginStart="12dp"
+                                    android:hint="80"
+                                    android:imeOptions="actionDone"
+                                    android:importantForAutofill="no"
+                                    android:inputType="number"
+                                    android:maxLength="3" />
+
+                                <TextView
+                                    style="@style/TextAppearance.Funride.FieldLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:text="km" />
+                            </LinearLayout>
+
+                            <!-- PrimaryButton -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSave"
+                                style="@style/Widget.Funride.PrimaryButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="18dp"
+                                android:layout_marginTop="18dp"
+                                android:layout_marginEnd="18dp"
+                                android:layout_marginBottom="18dp"
+                                android:text="Salvar"
+                                app:icon="@drawable/ic_save" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- ===================== TELA: PROCURANDO ===================== -->
+    <LinearLayout
+        android:id="@+id/screenConnecting"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/fr_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:indeterminateTint="@color/fr_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Procurando a moto…"
+            android:textColor="@color/fr_text"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tvConnectingSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="@color/fr_text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- ===================== TELA: PAREAMENTO ===================== -->
+    <LinearLayout
+        android:id="@+id/screenPair"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/fr_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ivPairIcon"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:background="@drawable/bg_circle_primary"
+            android:contentDescription="moto"
+            android:padding="26dp"
+            android:src="@drawable/ic_stat_moto"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvPairTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Procurando a moto…"
+            android:textColor="@color/fr_text"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/tvPairBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:textColor="@color/fr_text_secondary"
+            android:textSize="15sp" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:indeterminate="true"
+            app:indicatorColor="@color/fr_primary"
+            app:trackColor="@color/fr_track"
+            app:trackCornerRadius="3dp"
+            app:trackThickness="6dp" />
+    </LinearLayout>
+
+    <!-- ===================== TELA: SUCESSO ===================== -->
+    <LinearLayout
+        android:id="@+id/screenSuccess"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/fr_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ivCheck"
+            android:layout_width="132dp"
+            android:layout_height="132dp"
+            android:background="@drawable/bg_circle_success"
+            android:contentDescription="ok"
+            android:padding="28dp"
+            android:src="@drawable/ic_check" />
+
+        <TextView
+            android:id="@+id/tvSuccess"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Pareado!"
+            android:textColor="@color/fr_text"
+            android:textSize="24sp" />
+    </LinearLayout>
+</FrameLayout>

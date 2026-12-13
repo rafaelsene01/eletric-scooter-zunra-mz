@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp" android:height="100dp" android:viewportWidth="360" android:viewportHeight="100">
+  <path android:pathData="M0,48 C70,20 140,72 220,46 C282,26 322,34 360,22 L360,100 L0,100 Z">
+    <aapt:attr name="android:fillColor">
+      <gradient android:type="linear" android:startX="0" android:startY="20" android:endX="0" android:endY="100"
+          android:startColor="@color/fr_wave_soft" android:endColor="@color/fr_wave_strong" />
+    </aapt:attr>
+  </path>
+  <path android:fillColor="@color/fr_wave_soft" android:pathData="M0,70 C90,46 170,88 260,66 C305,55 335,58 360,52 L360,100 L0,100 Z" />
+</vector>

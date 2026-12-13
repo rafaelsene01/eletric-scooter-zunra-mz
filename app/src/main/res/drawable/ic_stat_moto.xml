@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone pequeno da notificação (silhueta branca da moto) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.55" android:scaleY="1.55" android:translateX="-1.5" android:translateY="-2.5">
+    <path
+        android:pathData="M27.5,67a9.5,9.5 0 1,0 19.0,0a9.5,9.5 0 1,0 -19.0,0z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M63.5,67a9.5,9.5 0 1,0 19.0,0a9.5,9.5 0 1,0 -19.0,0z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M34.4,67a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M70.4,67a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M37,67 L50,59"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66,42 L73,67"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66,42 L64,36 M60,35 L68,37"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M28,49 C30,46 40,46 47,46.5 L52,42 C56,40 62,40 66.5,42.5 L68,46 C65,49 62,53 59,57 L50,61 C46,62 43,60 41,57 L33,54 C30,53 28,51 28,49 Z"
+        android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>

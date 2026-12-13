@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 9+: sombra com cor suave (azul-acinzentada), mais discreta -->
+    <style name="Widget.Funride.Card" parent="Widget.Funride.Card.Base">
+        <item name="android:outlineSpotShadowColor">@color/fr_shadow</item>
+        <item name="android:outlineAmbientShadowColor">@color/fr_shadow</item>
+    </style>
+</resources>

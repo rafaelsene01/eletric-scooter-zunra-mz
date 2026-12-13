@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta "Modern Electric Mobility" (modo claro) -->
+    <color name="fr_bg">#FFF5F7FC</color>
+    <color name="fr_card">#FFFFFFFF</color>
+    <color name="fr_primary">#FF009F83</color>
+    <color name="fr_primary_dark">#FF00866E</color>
+    <color name="fr_text">#FF202536</color>
+    <color name="fr_text_secondary">#FF747B8C</color>
+    <color name="fr_alert">#FFE54848</color>
+    <color name="fr_mid">#FFF2A23A</color>
+    <color name="fr_icon">#FF4A5061</color>
+    <color name="fr_track">#FFE6EAF1</color>
+    <color name="fr_stroke">#FFEDF0F5</color>
+    <color name="fr_divider">#FFE4E8EF</color>
+    <color name="fr_ring_inner">#FFF9FBFD</color>
+    <color name="fr_shadow">#3398A3B8</color>
+    <color name="fr_ripple">#14202536</color>
+    <color name="fr_wave_strong">#3300B894</color>
+    <color name="fr_wave_soft">#1400B894</color>
+    <color name="fr_wave_clear">#0000B894</color>
+
+    <!-- nomes antigos ainda usados (launcher, telas de pareamento) -->
+    <color name="moto_primary">@color/fr_primary</color>
+    <color name="moto_primary_dark">@color/fr_primary_dark</color>
+    <color name="moto_secondary">#FFFFB300</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="success">@color/fr_primary</color>
+    <color name="moto_low">@color/fr_alert</color>
+    <color name="moto_track_light">@color/fr_track</color>
+</resources>

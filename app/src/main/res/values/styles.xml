@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Card base: branco, cantos arredondados, sombra suave e borda sutil -->
+    <style name="Widget.Funride.Card.Base" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/fr_card</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="strokeColor">@color/fr_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <!-- values-v28 acrescenta a cor da sombra (mais suave) -->
+    <style name="Widget.Funride.Card" parent="Widget.Funride.Card.Base" />
+
+    <!-- ControlActionCard -->
+    <style name="Widget.Funride.ActionCard" parent="Widget.Funride.Card">
+        <item name="cardCornerRadius">20dp</item>
+    </style>
+
+    <!-- PrimaryButton -->
+    <style name="Widget.Funride.PrimaryButton" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="backgroundTint">@color/fr_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="iconTint">@color/white</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">22dp</item>
+    </style>
+
+    <!-- VoltageInput (Mínimo / Aviso / Máximo) -->
+    <style name="Widget.Funride.VoltageInput" parent="Widget.AppCompat.EditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:inputType">numberDecimal</item>
+        <item name="android:imeOptions">actionNext</item>
+        <item name="android:maxLength">5</item>
+        <item name="android:textColor">@color/fr_text</item>
+        <item name="android:textSize">@dimen/fr_voltage_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/fr_primary</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+    <style name="TextAppearance.Funride.FieldLabel" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">@color/fr_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Textos -->
+    <style name="TextAppearance.Funride.Header" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">@color/fr_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Funride.Percent" parent="TextAppearance.MaterialComponents.Headline2">
+        <item name="android:textColor">@color/fr_text</item>
+        <item name="android:textSize">@dimen/fr_percent_text</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+    <style name="TextAppearance.Funride.Range" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">@color/fr_text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Funride.ActionLabel" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">@color/fr_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.Funride.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/fr_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

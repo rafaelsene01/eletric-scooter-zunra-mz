@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Moto" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/fr_primary</item>
+        <item name="colorPrimaryVariant">@color/fr_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/fr_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/fr_card</item>
+        <item name="colorOnSurface">@color/fr_text</item>
+        <item name="colorControlNormal">@color/fr_icon</item>
+        <item name="colorControlActivated">@color/fr_primary</item>
+        <item name="android:colorBackground">@color/fr_bg</item>
+        <item name="android:windowBackground">@color/fr_bg</item>
+        <item name="android:textColorPrimary">@color/fr_text</item>
+        <item name="android:textColorSecondary">@color/fr_text_secondary</item>
+        <item name="android:statusBarColor">@color/fr_bg</item>
+        <item name="android:navigationBarColor">@color/fr_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+</resources>

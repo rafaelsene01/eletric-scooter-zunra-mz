@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------- build / Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---------------------------------------------------------------- IDE / sistema
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------- dados da SUA moto
+# local.properties guarda o caminho do SDK E o token / endereço da moto
+# (moto.token, moto.pairExtra, moto.address). Quem tiver o token comanda a moto.
+local.properties
+
+# APK/AAB carregam o token embutido: não publicar
+*.apk
+*.aab
+*.apks
+
+# Chaves de assinatura
+*.jks
+*.keystore
+keystore.properties
+
+# Capturas do Bluetooth / bugreports (têm token, endereço e dados do celular)
+*.log
+*.cfa
+btsnoop_hci*
+bugreport*.zip
+dumpstate*.txt

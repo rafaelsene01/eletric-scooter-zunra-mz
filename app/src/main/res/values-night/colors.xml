@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mesma paleta, variante escura (botão de tema: escuro / automático) -->
+    <color name="fr_bg">#FF0F1319</color>
+    <color name="fr_card">#FF1A2029</color>
+    <color name="fr_primary">#FF17B596</color>
+    <color name="fr_primary_dark">#FF0F9A80</color>
+    <color name="fr_text">#FFE8ECF3</color>
+    <color name="fr_text_secondary">#FF98A1B3</color>
+    <color name="fr_alert">#FFF06262</color>
+    <color name="fr_mid">#FFF2AA4C</color>
+    <color name="fr_icon">#FFC4CAD6</color>
+    <color name="fr_track">#FF2A313C</color>
+    <color name="fr_stroke">#FF232A34</color>
+    <color name="fr_divider">#FF2A313B</color>
+    <color name="fr_ring_inner">#FF202733</color>
+    <color name="fr_shadow">#66000000</color>
+    <color name="fr_ripple">#1AFFFFFF</color>
+    <color name="fr_wave_strong">#2617B596</color>
+    <color name="fr_wave_soft">#0F17B596</color>
+    <color name="fr_wave_clear">#0017B596</color>
+</resources>

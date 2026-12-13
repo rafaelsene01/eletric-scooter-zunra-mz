@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- telas estreitas (até ~400dp) -->
+    <dimen name="fr_percent_text">52sp</dimen>
+    <dimen name="fr_ring_size">108dp</dimen>
+    <dimen name="fr_voltage_text">22sp</dimen>
+    <dimen name="fr_page_padding">16dp</dimen>
+</resources>

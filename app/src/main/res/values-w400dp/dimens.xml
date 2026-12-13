@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="fr_percent_text">62sp</dimen>
+    <dimen name="fr_ring_size">124dp</dimen>
+    <dimen name="fr_voltage_text">26sp</dimen>
+    <dimen name="fr_page_padding">20dp</dimen>
+</resources>
